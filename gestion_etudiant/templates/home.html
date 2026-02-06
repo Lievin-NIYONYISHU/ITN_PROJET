@@ -1,0 +1,30 @@
+
+{% extends 'gestion_etudiant/base.html' %}
+
+{% block content %}
+
+<h2>Liste des sessions</h2>
+
+<table border="1">
+    <tr>
+        <th>Intitulé</th>
+        <th>Salle</th>
+        <th>Date</th>
+        <th>Heure</th>
+    </tr>
+
+    {% for session in sessions %}
+    <tr>
+        <td>{{ session.intitule }}</td>
+        <td>{{ session.salle.nom }}</td>
+        <td>{{ session.creneau.date }}</td>
+        <td>{{ session.creneau.heure_debut }} - {{ session.creneau.heure_fin }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">Aucune session disponible</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

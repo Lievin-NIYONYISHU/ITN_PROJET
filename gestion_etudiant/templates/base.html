@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Centre de formation</title>
+</head>
+
+<body>
+
+    <h1>Centre de formation</h1>
+
+    <nav>
+        <a href="{% url 'index' %}">Accueil</a> |
+        <a href="{% url 'ajouter_session' %}">Ajouter une session</a>
+    </nav>
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+
+</html>
