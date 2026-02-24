@@ -1,31 +1,26 @@
-# Create your models here.
-
 from django.db import models
 
+
 class Salle(models.Model):
-    id_salle = models.CompositePrimaryKey()
     nom = models.CharField(max_length=100)
-    capacite = models.PositiveIntegerField()
 
     def __str__(self):
         return self.nom
 
 
 class Creneau(models.Model):
-    id_creneau = models.CompositePrimaryKey()
-    date = models.DateField()
+    jour = models.CharField(max_length=20)
     heure_debut = models.TimeField()
     heure_fin = models.TimeField()
 
     def __str__(self):
-        return f"{self.date} {self.heure_debut}-{self.heure_fin}"
+        return f"{self.jour} {self.heure_debut}-{self.heure_fin}"
 
 
 class Session(models.Model):
-    id_session = models.CompositePrimaryKey()
     intitule = models.CharField(max_length=150)
-    id_salle = models.ForeignKey(Salle, on_delete=models.CASCADE)
-    id_creneau = models.ForeignKey(Creneau, on_delete=models.CASCADE)
+    salle = models.ForeignKey(Salle, on_delete=models.CASCADE)
+    creneau = models.ForeignKey(Creneau, on_delete=models.CASCADE)
 
     class Meta:
         constraints = [
@@ -37,3 +32,11 @@ class Session(models.Model):
 
     def __str__(self):
         return self.intitule
+class Formateur(models.Model):
+    id=models.BigAutoField(primary_key=True)
+    nom = models.CharField(max_length=100)
+    prenon = models.CharField(max_length=50)
+    matricule = models.CharField(max_length=20)
+
+    def __str__(self):
+        return f" {self.nom}"
