@@ -1,0 +1,11 @@
+GET http://127.0.0.1:8000/gestion_etudiant/
+
+### authentification 
+
+POST http://127.0.0.1:8000/gestion_etudiant/token/
+Content-Type: application/json
+
+{
+    "username": "lievin",
+    "password": "1qaz1qaz"
+}

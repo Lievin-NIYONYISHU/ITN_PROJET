@@ -14,9 +14,10 @@ router.register(r'formateurs', FormateurViewSet)
 
 urlpatterns = [
     path('gestion_etudiant/', include(router.urls)),
-    path('gestion_etudiant-auth/', include('rest_framework.urls')), 
+    path('gestion_etudiant/auth/', include('rest_framework.urls')), 
     path('gestion_etudiant/token/', MyTokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('gestion_etudiant/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('gestion_etudiant/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path("api/register/", register),
     # path('ajouter/', views.ajouter_session, name='ajouter_session'),  # Commenté pour l'instant
 ]
